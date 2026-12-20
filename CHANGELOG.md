@@ -2,6 +2,27 @@
 
 All notable changes to the `gunspec` Python package. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package follows [Semantic Versioning](https://semver.org/).
 
+## 0.11.0 (2026-12-20)
+
+
+### Added
+
+* action types for hand-cranked, volley and rotating-drum guns (ca11e0d)
+* blank-firing category, plus catalogue#66 pointer (contradictions, empty figures) (ff482c1)
+* confidence and completeness reported apart on /v1/data/confidence (f90da77)
+* mixed materials name each piece with its own material (f6b6088)
+* passkeys for customers and staff, More from Buun Group, standards 2.13.0 [skip ci] (620b1c8)
+* rights on media and PNG copies of SVG assets (4256084)
+* weight with an empty magazine, and a labelled empty-weight estimate (c79e7a0)
+
+
+### Fixed
+
+* cookie banner close, Python SDK docstring, and PR #30 (data-quality review) (73a5416)
+* **sdk-python:** list_changes docstring fits the 110-column limit (5a142d7)
+* **sdk:** python types mirror the spec, and the TypeScript SDK goes to 0.18.0 (67d69c3)
+* **sdk:** python types mirror the spec, and the TypeScript SDK goes to 0.18.0 (c6af034)
+
 ## 0.10.0 (2026-10-22)
 
 
