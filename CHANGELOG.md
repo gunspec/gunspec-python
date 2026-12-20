@@ -2,6 +2,14 @@
 
 All notable changes to the `gunspec` Python package. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package follows [Semantic Versioning](https://semver.org/).
 
+## 0.10.0 (2026-10-22)
+
+
+### Added
+
+* catalogue change feed with field diffs, /v1/changes, RSS and webhook changes (1bdf04f)
+* discovery dedupe, catalogue change feed (/v1/changes, What's new, portal and staff pages) (e6b6051)
+
 ## 0.9.0 (2026-10-09)
 
 

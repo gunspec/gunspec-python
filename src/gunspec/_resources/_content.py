@@ -24,6 +24,10 @@ class Content:
     def get_changelog_entry(self, id: Union[str, int]) -> APIResponse[Dict[str, Any]]:
         return self._client.get(f"/v1/changelog/{_seg(id)}")
 
+    def list_changes(self, params: Optional[Mapping[str, Any]] = None) -> PaginatedResponse[Dict[str, Any]]:
+        """Changes to the catalogue, newest first, with the fields that moved."""
+        return self._client.get_paginated("/v1/changes", query=params)
+
     def list_blog_posts(
         self, params: Optional[Mapping[str, Any]] = None
     ) -> PaginatedResponse[Dict[str, Any]]:
@@ -50,6 +54,12 @@ class AsyncContent:
 
     async def get_changelog_entry(self, id: Union[str, int]) -> APIResponse[Dict[str, Any]]:
         return await self._client.get(f"/v1/changelog/{_seg(id)}")
+
+    async def list_changes(
+        self, params: Optional[Mapping[str, Any]] = None
+    ) -> PaginatedResponse[Dict[str, Any]]:
+        """Changes to the catalogue, newest first, with the fields that moved."""
+        return await self._client.get_paginated("/v1/changes", query=params)
 
     async def list_blog_posts(
         self, params: Optional[Mapping[str, Any]] = None

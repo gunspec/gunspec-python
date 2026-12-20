@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import List, Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from .shared import _MODEL_CONFIG
 
@@ -185,12 +185,24 @@ class DataCoverage(BaseModel):
 
 
 class ConfidenceEntry(BaseModel):
-    """A firearm record with its computed data confidence score."""
+    """A firearm below the confidence threshold, with its completeness beside it.
 
-    model_config = _MODEL_CONFIG
+    ``data_confidence`` is how well the record is sourced; ``completeness`` is how
+    many of the figures its kind should state it holds. The API never combines
+    them: a record can be complete and poorly sourced, or well sourced and
+    incomplete. This model used to name ``slug``, ``confidence_score`` and
+    ``total_fields``, which the endpoint never returned.
 
-    slug: str
+    The data quality endpoints answer in snake_case, so the fields carry no
+    camelCase alias.
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    id: str
     name: str
-    confidence_score: float
+    data_confidence: Optional[float] = None
+    completeness: float
+    expected_fields: int
     filled_fields: int
-    total_fields: int
+    missing_fields: List[str]

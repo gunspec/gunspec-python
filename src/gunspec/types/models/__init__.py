@@ -218,6 +218,12 @@ from .firearm import (
 from .firearm import (
     FirearmVariant as FirearmVariant,
 )
+from .firearm import (
+    MaterialPart as MaterialPart,
+)
+from .firearm import (
+    WeightEmptyEstimate as WeightEmptyEstimate,
+)
 from .firearm_analysis import (
     AdoptionMap as AdoptionMap,
 )
@@ -423,6 +429,8 @@ __all__ = [
     "Firearm",
     "FirearmCaliberEntry",
     "FirearmDetail",
+    "WeightEmptyEstimate",
+    "MaterialPart",
     "FirearmImage",
     "FirearmListItem",
     "FirearmUser",

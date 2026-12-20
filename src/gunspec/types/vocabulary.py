@@ -78,6 +78,9 @@ FirearmActionType = Literal[
     "gas_operated_blow_forward",
     "gas_operated_open_bolt",
     "gas_operated_tilting_bolt",
+    "hand_cranked",
+    "volley",
+    "rotating_drum",
 ]
 """In descending order of how often each occurs in the catalog."""
 
@@ -128,6 +131,9 @@ FIREARM_ACTION_TYPES: Tuple[FirearmActionType, ...] = (
     "gas_operated_blow_forward",
     "gas_operated_open_bolt",
     "gas_operated_tilting_bolt",
+    "hand_cranked",
+    "volley",
+    "rotating_drum",
 )
 
 FirearmFiringMechanism = Literal[
@@ -331,6 +337,56 @@ FIREARM_MAGAZINE_TYPES: Tuple[FirearmMagazineType, ...] = (
     "none",
 )
 
+MaterialPartName = Literal[
+    "frame",
+    "slide",
+    "barrel",
+    "stock",
+]
+"""A part of a firearm whose material a record states."""
+
+MATERIAL_PARTS: Tuple[MaterialPartName, ...] = (
+    "frame",
+    "slide",
+    "barrel",
+    "stock",
+)
+
+MaterialPiece = Literal[
+    "body",
+    "chassis",
+    "frame",
+    "skeleton",
+    "shell",
+    "insert",
+    "furniture",
+    "handguard",
+    "grip",
+    "liner",
+    "wrap",
+    "sleeve",
+    "overmould",
+    "bipod",
+]
+"""Which piece of a part made of more than one material an entry describes: the `liner` and `wrap` of a composite barrel, the `chassis` and `furniture` of a precision stock."""
+
+MATERIAL_PIECES: Tuple[MaterialPiece, ...] = (
+    "body",
+    "chassis",
+    "frame",
+    "skeleton",
+    "shell",
+    "insert",
+    "furniture",
+    "handguard",
+    "grip",
+    "liner",
+    "wrap",
+    "sleeve",
+    "overmould",
+    "bipod",
+)
+
 AttachmentStatus = Literal[
     "in_production",
     "discontinued",
@@ -378,6 +434,32 @@ MEDIA_ITEM_KINDS: Tuple[MediaItemKind, ...] = (
     "schematic",
     "model",
     "feature_icon",
+)
+
+MediaOwner = Literal[
+    "gunspec",
+    "third_party",
+    "unknown",
+]
+"""Who owns an asset: `gunspec` for our own renders, silhouettes and drawings, `third_party` for a photograph or document under someone else's licence, `unknown` where nothing is recorded."""
+
+MEDIA_OWNERS: Tuple[MediaOwner, ...] = (
+    "gunspec",
+    "third_party",
+    "unknown",
+)
+
+MediaRepublish = Literal[
+    "free",
+    "with_credit",
+    "no",
+]
+"""Whether an asset may be posted elsewhere: `free` needs no credit line, `with_credit` needs the source, author and licence shown beside it, `no` may not be reposted."""
+
+MEDIA_REPUBLISH: Tuple[MediaRepublish, ...] = (
+    "free",
+    "with_credit",
+    "no",
 )
 
 ImageType = Literal[

@@ -23,6 +23,7 @@ WebhookEventType = Literal[
     "category.deleted",
     "image.created",
     "image.deleted",
+    "media.created",
     "catalog.resynced",
 ]
 """Every event a webhook endpoint may subscribe to."""
@@ -45,6 +46,7 @@ WEBHOOK_EVENT_TYPES: Tuple[str, ...] = (
     "category.deleted",
     "image.created",
     "image.deleted",
+    "media.created",
     "catalog.resynced",
 )
 

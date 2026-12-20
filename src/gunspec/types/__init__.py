@@ -159,6 +159,7 @@ from gunspec.types.models import (
 from gunspec.types.models import MarkingColor as MarkingColor
 from gunspec.types.models import MatchupFirearm as MatchupFirearm
 from gunspec.types.models import MatchupResult as MatchupResult
+from gunspec.types.models import MaterialPart as MaterialPart
 from gunspec.types.models import MaterialStats as MaterialStats
 from gunspec.types.models import MaterialStatsEntry as MaterialStatsEntry
 from gunspec.types.models import PaginatedResponseModel as PaginatedResponseModel
@@ -214,6 +215,7 @@ from gunspec.types.models import UsageStatsTier as UsageStatsTier
 from gunspec.types.models import WebhookEndpoint as WebhookEndpoint
 from gunspec.types.models import WebhookEndpointCreated as WebhookEndpointCreated
 from gunspec.types.models import WebhookTestResult as WebhookTestResult
+from gunspec.types.models import WeightEmptyEstimate as WeightEmptyEstimate
 from gunspec.types.params import ActionTypesParams as ActionTypesParams
 from gunspec.types.params import AdoptionByCountryParams as AdoptionByCountryParams
 from gunspec.types.params import AdoptionByTypeParams as AdoptionByTypeParams
@@ -308,6 +310,8 @@ from gunspec.types.vocabulary import FIT_TYPES as FIT_TYPES
 from gunspec.types.vocabulary import GAME_ARCHETYPES as GAME_ARCHETYPES
 from gunspec.types.vocabulary import IMAGE_TYPES as IMAGE_TYPES
 from gunspec.types.vocabulary import INTERFACE_SOURCES as INTERFACE_SOURCES
+from gunspec.types.vocabulary import MATERIAL_PARTS as MATERIAL_PARTS
+from gunspec.types.vocabulary import MATERIAL_PIECES as MATERIAL_PIECES
 from gunspec.types.vocabulary import MEDIA_KINDS as MEDIA_KINDS
 from gunspec.types.vocabulary import NOTICE_VARIANTS as NOTICE_VARIANTS
 from gunspec.types.vocabulary import OFFER_STATUSES as OFFER_STATUSES
@@ -328,6 +332,8 @@ from gunspec.types.vocabulary import FirearmStatus as FirearmStatus
 from gunspec.types.vocabulary import FirearmTriggerType as FirearmTriggerType
 from gunspec.types.vocabulary import GameArchetype as GameArchetype
 from gunspec.types.vocabulary import ImageType as ImageType
+from gunspec.types.vocabulary import MaterialPartName as MaterialPartName
+from gunspec.types.vocabulary import MaterialPiece as MaterialPiece
 from gunspec.types.vocabulary import NoticeVariant as NoticeVariant
 from gunspec.types.vocabulary import OfferStatus as OfferStatus
 from gunspec.types.vocabulary import OfferTargetKind as OfferTargetKind
@@ -351,6 +357,8 @@ __all__ = [
     "FirearmListItem",
     "FirearmCaliberEntry",
     "FirearmDetail",
+    "WeightEmptyEstimate",
+    "MaterialPart",
     "FirearmVariant",
     # Models - Manufacturers
     "Manufacturer",
@@ -586,6 +594,8 @@ __all__ = [
     "ATTACHMENT_STATUSES",
     "MEDIA_KINDS",
     "IMAGE_TYPES",
+    "MATERIAL_PARTS",
+    "MATERIAL_PIECES",
     "SCHEMATIC_TYPES",
     "TICKET_STATUSES",
     "TICKET_PRIORITIES",
@@ -607,6 +617,8 @@ __all__ = [
     "FirearmTriggerType",
     "FirearmMagazineType",
     "ImageType",
+    "MaterialPartName",
+    "MaterialPiece",
     "SchematicType",
     "TicketStatus",
     "TicketPriority",

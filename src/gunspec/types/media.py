@@ -22,6 +22,9 @@ __all__ = [
     "MediaCatalogItem",
     "MediaCatalogParams",
     "MediaCredit",
+    "MediaPngSizes",
+    "MediaRights",
+    "NonFirearmMatch",
     "MediaItemKind",
     "MediaKind",
     "ResolveAlternative",
@@ -55,6 +58,26 @@ class MediaCredit(BaseModel):
     license: Optional[str] = None
 
 
+class MediaRights(BaseModel):
+    """Who owns an asset and whether it may be posted elsewhere, derived from its credit."""
+
+    model_config = _MODEL_CONFIG
+
+    owner: Literal["gunspec", "third_party", "unknown"]
+    republish: Literal["free", "with_credit", "no"]
+    license: Optional[str] = None
+
+
+class MediaPngSizes(BaseModel):
+    """On an SVG asset only: URLs of a PNG copy at each size, for platforms that refuse SVG."""
+
+    model_config = _MODEL_CONFIG
+
+    full: Optional[str] = None
+    display: Optional[str] = None
+    thumb: Optional[str] = None
+
+
 class FirearmMedia(BaseModel):
     """One asset on a firearm (``GET /v1/firearms/{id}/media``)."""
 
@@ -70,7 +93,10 @@ class FirearmMedia(BaseModel):
     alt: Optional[str] = None
     url: str
     sizes: Optional[Dict[str, str]] = None
+    #: On an SVG asset only (silhouettes and line art): a PNG copy at each size.
+    png: Optional[MediaPngSizes] = None
     credit: MediaCredit = MediaCredit()
+    rights: Optional[MediaRights] = None
 
 
 class MediaCatalogItem(BaseModel):
@@ -107,6 +133,16 @@ class ResolveAlternative(BaseModel):
     score: float
 
 
+class NonFirearmMatch(BaseModel):
+    """What a query named that the catalog deliberately does not hold as a firearm."""
+
+    model_config = _MODEL_CONFIG
+
+    id: str
+    name: str
+    kind: Literal["frame", "part", "receiver", "tool", "upper"]
+
+
 class ResolveResult(BaseModel):
     """``GET /v1/firearms/resolve?q=`` and each row of the batch form."""
 
@@ -115,11 +151,18 @@ class ResolveResult(BaseModel):
     query: str
     status: str
     firearm_id: Optional[str] = None
+    #: The catalogued name of the resolved record (the current model for a merged id or another name).
+    name: Optional[str] = None
+    manufacturer_name: Optional[str] = None
     match: Optional[str] = None
+    #: The catalogued spelling that matched; null unless ``resolved``.
+    matched_alias: Optional[str] = None
     score: float = 0.0
     matched_tokens: List[str] = []
     unresolved_tokens: List[str] = []
     alternatives: List[ResolveAlternative] = []
+    #: Set when the query names a part, unfinished frame or work tool; ``status`` stays ``not_found``.
+    non_firearm: Optional[NonFirearmMatch] = None
 
 
 class ResolveManyResult(BaseModel):

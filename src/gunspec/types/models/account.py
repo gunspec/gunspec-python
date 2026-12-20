@@ -75,6 +75,8 @@ class DataReport(BaseModel):
     description: str
     references: list[str] = []
     suggested_value: Optional[str] = None
+    #: Whether the reader asked to be credited once a reviewer accepts the report.
+    credit: bool = False
     status: ReportStatus
     created_at: Optional[str] = None
     reviewed_at: Optional[str] = None
@@ -124,6 +126,10 @@ class WebhookEndpoint(BaseModel):
     url: str
     description: Optional[str] = None
     events: list[str] = []
+    #: The firearms this endpoint follows; None follows every firearm.
+    firearm_ids: Optional[list[str]] = None
+    #: The client id of the registered app that made this endpoint, or None for one you made.
+    app: Optional[str] = None
     active: bool
     created_at: Optional[str] = None
     updated_at: Optional[str] = None

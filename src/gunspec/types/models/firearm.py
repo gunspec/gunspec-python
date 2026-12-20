@@ -7,7 +7,7 @@ from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 
 from ..media import InlineMediaItem
-from ..vocabulary import FirearmStatus, ImageType, MediaKind, SchematicType
+from ..vocabulary import FirearmStatus, ImageType, MaterialPartName, MaterialPiece, MediaKind, SchematicType
 from .caliber_geometry import (
     BulletProfile,
     CaseMaterial,
@@ -21,6 +21,16 @@ from .provenance import Provenance
 from .shared import _MODEL_CONFIG
 
 # Firearms
+
+
+class MaterialPart(BaseModel):
+    """One piece of a part made of more than one material."""
+
+    model_config = _MODEL_CONFIG
+
+    part: MaterialPartName
+    piece: Optional[MaterialPiece] = None
+    material: str
 
 
 class Firearm(BaseModel):
@@ -41,6 +51,7 @@ class Firearm(BaseModel):
 
     # Physical dimensions
     weight_empty_g: Optional[float] = None
+    weight_empty_magazine_g: Optional[float] = None
     weight_loaded_g: Optional[float] = None
     overall_length_mm: Optional[float] = None
     barrel_length_mm: Optional[float] = None
@@ -74,6 +85,8 @@ class Firearm(BaseModel):
     slide_material: Optional[str] = None
     barrel_material: Optional[str] = None
     stock_material: Optional[str] = None
+    #: Each piece's material where a part mixes them; None when every part is one.
+    material_parts: Optional[List[MaterialPart]] = None
     finish: Optional[str] = None
 
     # Stored as JSON text in D1, served as the value it represents. These were
@@ -187,6 +200,21 @@ class FirearmCaliberEntry(BaseModel):
     marking_color: Optional[MarkingColor] = None
 
 
+class WeightEmptyEstimate(BaseModel):
+    """An estimated empty weight, computed per response and never stored."""
+
+    model_config = _MODEL_CONFIG
+
+    grams: int
+    plus_minus_g: int
+    method: str
+    from_g: float
+    magazine_g: int
+    magazine_basis: str
+    rounds_g: Optional[int] = None
+    estimated: bool = True
+
+
 class FirearmDetail(Firearm):
     """Full firearm detail including related entities."""
 
@@ -196,6 +224,8 @@ class FirearmDetail(Firearm):
     images: list[FirearmImage] = []
     users: list[FirearmUser] = []
     schematics: Optional[list[FirearmSchematic]] = None
+    weight_empty_estimate: Optional[WeightEmptyEstimate] = None
+    """An empty weight the record does not state, estimated from one it does. Never a measured figure."""
 
 
 class FirearmVariant(BaseModel):
