@@ -79,6 +79,7 @@ from gunspec.types.models import CaseMaterial as CaseMaterial
 from gunspec.types.models import CaseShape as CaseShape
 from gunspec.types.models import Category as Category
 from gunspec.types.models import CategoryStats as CategoryStats
+from gunspec.types.models import CitedBook as CitedBook
 from gunspec.types.models import Closure as Closure
 from gunspec.types.models import ConfidenceEntry as ConfidenceEntry
 from gunspec.types.models import Conflict as Conflict
@@ -577,6 +578,7 @@ __all__ = [
     "ProvenanceChecks",
     "ProvenanceFinding",
     "ProvenanceReview",
+    "CitedBook",
     "SourceCitation",
     "InterfaceFirearm",
     "OfferVendor",

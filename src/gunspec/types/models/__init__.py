@@ -338,6 +338,9 @@ from .game import (
 from .game import (
     TierListTiers as TierListTiers,
 )
+from .provenance import (
+    CitedBook as CitedBook,
+)
 
 # ``catalog`` refers to ``Firearm`` under TYPE_CHECKING to break an import
 # cycle; the forward reference is resolved once every module is loaded.

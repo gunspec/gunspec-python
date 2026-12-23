@@ -2,6 +2,13 @@
 
 All notable changes to the `gunspec` Python package. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package follows [Semantic Versioning](https://semver.org/).
 
+## 0.12.0 (2026-12-23)
+
+
+### Added
+
+* name a scanned book by its title in a record's sources (5287617)
+
 ## 0.11.0 (2026-12-20)
 
 

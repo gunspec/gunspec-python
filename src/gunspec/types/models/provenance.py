@@ -10,6 +10,18 @@ from ..vocabulary import SourceKind
 from .shared import _MODEL_CONFIG
 
 
+class CitedBook(BaseModel):
+    """The printed work a cited page is a scan of."""
+
+    model_config = _MODEL_CONFIG
+
+    title: str
+    #: The printed year; ``None`` when the work does not state it.
+    year: Optional[int] = None
+    #: The library holding the scan.
+    library: str
+
+
 class SourceCitation(BaseModel):
     """One cited page and what kind of source it is.
 
@@ -32,6 +44,8 @@ class SourceCitation(BaseModel):
     basis: Literal["declared", "maker", "rule", "unclassified"] = "unclassified"
     #: The words the site was classed on, where a person recorded them.
     evidence: Optional[str] = None
+    #: The printed work when ``url`` is a scan of one; ``kind`` is then the work's, not the library's.
+    book: Optional[CitedBook] = None
 
 
 class ProvenanceReview(BaseModel):
